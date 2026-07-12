@@ -25,7 +25,7 @@ export interface RevealOnScrollProps {
   /** Une seule animation (défaut true) */
   once?: boolean;
   /** Tag HTML du wrapper */
-  as?: "div" | "section" | "article" | "p" | "h2" | "h3";
+  as?: "div" | "section" | "article" | "p" | "h2" | "h3" | "span";
 }
 
 export function RevealOnScroll({

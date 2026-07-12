@@ -42,3 +42,6 @@ next-env.d.ts
 
 # dev screenshots (qa-screens/)
 /qa-screens
+
+.vercel
+.env*

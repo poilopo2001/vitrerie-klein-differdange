@@ -14,19 +14,26 @@ import {
   Building2,
   Flame,
   GlassWater,
-  Gauge,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { MagneticButton } from "@/components/ui/magnetic-button";
-import { Button } from "@/components/ui/button";
-import { BentoGrid, BentoGridItem, ProofCard } from "@/components/ui/bento-grid";
 import { Marquee, MarqueeItem } from "@/components/ui/marquee";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { RevealOnScroll, RevealStagger, RevealItem } from "@/components/marketing/RevealOnScroll";
-import { ProcessTimeline, type ProcessStep } from "@/components/marketing/ProcessTimeline";
+import { AnimatedNumber } from "@/components/ui/animated-number";
+import {
+  RevealOnScroll,
+  RevealStagger,
+  RevealItem,
+} from "@/components/marketing/RevealOnScroll";
+import {
+  ProcessTimeline,
+  type ProcessStep,
+} from "@/components/marketing/ProcessTimeline";
 import { ServiceBentoGrid } from "@/components/marketing/ServiceCardBento";
 import { BeforeAfterSlider } from "@/components/marketing/BeforeAfterSlider";
 import { FAQ } from "@/components/marketing/FAQ";
+import { EditorialSectionHeader } from "@/components/marketing/EditorialSectionHeader";
+import { ScrollHint } from "@/components/marketing/ScrollHint";
 import { BUSINESS, SERVICES, ZONES } from "@/lib/data/business";
 import { localBusinessSchema } from "@/lib/seo";
 
@@ -102,29 +109,59 @@ export default function Home() {
       />
 
       {/* ─── Hero ─── */}
-      <section className="bg-secondary-300 px-0 sm:px-6 lg:px-12 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-24 lg:pb-32">
-        <div className="container-klein">
+      <section className="relative overflow-hidden bg-secondary-300 px-0 sm:px-6 lg:px-12 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-24 lg:pb-32">
+        {/* Monogramme "K" en filigrane — signature visuelle sobre */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-[6vw] -top-[8vw] sm:-right-[4vw] sm:-top-[5vw] select-none"
+        >
+          <span className="font-heading text-[28rem] sm:text-[40rem] lg:text-[56rem] leading-none text-primary-600/[0.035] tracking-tighter">
+            K
+          </span>
+        </div>
+
+        <div className="container-klein relative">
+          {/* En-tête éditorial — numéro + label + filet */}
           <RevealOnScroll>
-            <Badge variant="certif" className="mb-6">
+            <div className="mb-8 sm:mb-12 flex items-center gap-4 sm:gap-6">
+              <span className="font-mono text-caption text-primary-600 tabular-nums">
+                — N°01
+              </span>
+              <span className="block h-px w-8 sm:w-16 bg-primary-600/40" />
+              <span className="font-body text-overline uppercase tracking-wider text-primary-700 whitespace-nowrap">
+                Atelier · depuis 2014
+              </span>
+            </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll delay={0.08}>
+            <Badge variant="certif" className="mb-6 sm:mb-8">
               Vitrier-miroitier · Differdange · 36 rue de l&apos;Alzette
             </Badge>
           </RevealOnScroll>
 
-          <RevealOnScroll delay={0.08}>
-            <h1 className="font-heading text-[2.35rem] leading-[1.04] sm:text-display-xl font-semibold text-primary-700 max-w-4xl tracking-tight">
-              Vitrier à Differdange.
-              <br />
-              <span className="text-primary-600">Mesuré sur place, facturé ce qui est posé.</span>
-            </h1>
-          </RevealOnScroll>
+          {/* H1 staggeré ligne par ligne — effet éditorial */}
+          <h1 className="font-heading text-[2.35rem] leading-[1.04] sm:text-display-xl font-semibold text-primary-700 max-w-4xl tracking-tight">
+            <RevealOnScroll as="span" delay={0.16} distance={20} duration={0.64}>
+              <span className="block">Vitrier à Differdange.</span>
+            </RevealOnScroll>
+            <RevealOnScroll as="span" delay={0.28} distance={20} duration={0.64}>
+              <span className="block text-primary-600 italic font-normal mt-1 sm:mt-2">
+                Mesuré sur place, facturé ce qui est posé.
+              </span>
+            </RevealOnScroll>
+          </h1>
 
-          <RevealOnScroll delay={0.16}>
+          <RevealOnScroll delay={0.4}>
             <p className="mt-6 sm:mt-8 max-w-2xl font-body text-body sm:text-body-lg text-neutral-700 leading-relaxed">
-              Atelier et showroom au 36 rue de l&apos;Alzette. 12 ans à découper et poser du verre dans le sud Luxembourg. Dépannage vitre cassée sous 24 à 48 h, miroiterie sur mesure, vérrière acier, vitrine commerciale.
+              Atelier et showroom au 36 rue de l&apos;Alzette. 12 ans à
+              découper et poser du verre dans le sud Luxembourg. Dépannage
+              vitre cassée sous 24 à 48 h, miroiterie sur mesure, vérrière
+              acier, vitrine commerciale.
             </p>
           </RevealOnScroll>
 
-          <RevealOnScroll delay={0.24}>
+          <RevealOnScroll delay={0.48}>
             <div className="mt-7 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
               <MagneticButton ariaLabel="Demander un devis sous 24 heures">
                 Demander un devis sous 24 h
@@ -132,30 +169,40 @@ export default function Home() {
               </MagneticButton>
               <a
                 href="tel:+35227152535"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-primary-600 bg-secondary-100 text-primary-700 font-body font-medium hover:bg-primary-600 hover:text-secondary-100 transition-colors"
+                className="group/phone inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-primary-600 bg-secondary-100 text-primary-700 font-body font-medium hover:bg-primary-600 hover:text-secondary-100 transition-all duration-200 ease-out-soft hover:-translate-y-0.5"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 transition-transform duration-200 group-hover/phone:rotate-12" />
                 +352 27 15 25 35
               </a>
             </div>
           </RevealOnScroll>
 
-          {/* Preuves — motif signature */}
+          {/* Preuves — motif signature, avec AnimatedNumber sur 12 et 700 */}
           <RevealStagger
             className="mt-10 sm:mt-16 lg:mt-20 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6"
             staggerChildren={0.08}
-            delayChildren={0.32}
+            delayChildren={0.56}
           >
             <RevealItem>
               <ProofCard
-                figure={<span>12 ans</span>}
+                figure={
+                  <>
+                    <AnimatedNumber value={12} duration={1.4} />
+                    <span className="text-[0.6em] font-medium ml-1">ans</span>
+                  </>
+                }
                 label="À découper et poser du verre"
                 hint="Atelier ouvert depuis 2014 à Differdange."
               />
             </RevealItem>
             <RevealItem>
               <ProofCard
-                figure={<span>700 poses/an</span>}
+                figure={
+                  <>
+                    <AnimatedNumber value={700} duration={1.8} />
+                    <span className="text-[0.55em] font-medium ml-1">poses/an</span>
+                  </>
+                }
                 label="La main ne tremble pas"
                 hint="Découpe, pose, contrôle — sur 10 communes."
               />
@@ -175,6 +222,11 @@ export default function Home() {
               />
             </RevealItem>
           </RevealStagger>
+
+          {/* Scroll hint — indice visuel sobre */}
+          <RevealOnScroll delay={0.88} duration={0.64}>
+            <ScrollHint />
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -188,8 +240,12 @@ export default function Home() {
         <Marquee speed="slow">
           {ZONES.map((z) => (
             <MarqueeItem key={z.slug}>
-              <span className="font-heading font-semibold text-primary-700">{z.name}</span>
-              <span className="font-body text-caption text-neutral-600">· {z.delay}</span>
+              <span className="font-heading font-semibold text-primary-700">
+                {z.name}
+              </span>
+              <span className="font-body text-caption text-neutral-600">
+                · {z.delay}
+              </span>
             </MarqueeItem>
           ))}
         </Marquee>
@@ -198,21 +254,19 @@ export default function Home() {
       {/* ─── Services Bento ─── */}
       <section className="bg-secondary-300 px-6 lg:px-12 py-24 lg:py-32">
         <div className="container-klein">
-          <div className="mb-12 max-w-3xl">
-            <RevealOnScroll>
-              <p className="font-body text-overline uppercase tracking-wider text-primary-700 mb-3">
-                Nos 11 services
-              </p>
-              <h2 className="font-heading text-h1 font-semibold text-primary-700 tracking-tight">
-                Du simple vitrage au feuilleté 44.2.
-              </h2>
-              <p className="mt-4 font-body text-body-lg text-neutral-700">
-                Atelier de découpe à Differdange, intervention 6j/7 sur Differdange, Oberkorn, Pétange, Rodange, Esch, Belvaux, Sanem, Dudelange, Mondercange et Luxembourg-Ville.
-              </p>
-            </RevealOnScroll>
-          </div>
+          <EditorialSectionHeader
+            number="02"
+            label="Services"
+            description="Du simple vitrage au feuilleté 44.2. Atelier de découpe à Differdange, intervention 6j/7 sur Differdange, Oberkorn, Pétange, Rodange, Esch, Belvaux, Sanem, Dudelange, Mondercange et Luxembourg-Ville."
+          />
 
           <RevealOnScroll delay={0.12}>
+            <h2 className="font-heading text-h1 font-semibold text-primary-700 tracking-tight max-w-3xl mb-12">
+              Onze corps de métier, un seul numéro.
+            </h2>
+          </RevealOnScroll>
+
+          <RevealOnScroll delay={0.16}>
             <ServiceBentoGrid
               services={SERVICES.map((s) => ({
                 slug: s.slug,
@@ -229,49 +283,68 @@ export default function Home() {
       </section>
 
       {/* ─── Process Timeline ─── */}
-      <ProcessTimeline steps={PROCESS_STEPS} />
+      <section className="bg-secondary-100 border-y border-hairline px-6 lg:px-12 py-24 lg:py-32">
+        <div className="container-klein">
+          <EditorialSectionHeader
+            number="03"
+            label="Méthode"
+            description="Quatre étapes, du premier appel à la pose. Chaque chantier suit le même rythme — celui qui vous évite les surprises."
+          />
+        </div>
+        <ProcessTimeline steps={PROCESS_STEPS} />
+      </section>
 
       {/* ─── Avant/après réalisations ─── */}
       <section className="bg-secondary-300 px-6 lg:px-12 py-24 lg:py-32">
         <div className="container-klein">
-          <div className="mb-12 max-w-3xl">
-            <RevealOnScroll>
-              <p className="font-body text-overline uppercase tracking-wider text-primary-700 mb-3">
-                Chantiers datés
-              </p>
-              <h2 className="font-heading text-h1 font-semibold text-primary-700 tracking-tight">
-                Avant / après — 3 cas Klein
-              </h2>
-              <p className="mt-4 font-body text-body-lg text-neutral-700">
-                Double vitrage embué, vitrine après cambriolage, paroi de douche. Trois exemples que Klein mesure et pose dans le sud Luxembourg.
-              </p>
-            </RevealOnScroll>
-          </div>
+          <EditorialSectionHeader
+            number="04"
+            label="Chantiers datés"
+            description="Double vitrage embué, vitrine après cambriolage, paroi de douche. Trois exemples que Klein mesure et pose dans le sud Luxembourg."
+          />
+
+          <RevealOnScroll delay={0.12}>
+            <h2 className="font-heading text-h1 font-semibold text-primary-700 tracking-tight max-w-3xl mb-12">
+              Avant / après — 3 cas Klein
+            </h2>
+          </RevealOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             <RevealOnScroll>
               <BeforeAfterSlider
-                before={{ src: "/images/avant-double-vitrage.jpg", alt: "Double vitrage embué avant intervention" }}
-                after={{ src: "/images/apres-double-vitrage.jpg", alt: "Double vitrage 4/16/4 remplacé" }}
+                before={{
+                  src: "/images/avant-double-vitrage.jpg",
+                  alt: "Double vitrage embué avant intervention",
+                }}
+                after={{
+                  src: "/images/apres-double-vitrage.jpg",
+                  alt: "Double vitrage 4/16/4 remplacé",
+                }}
                 caption="Double vitrage embué — Differdange, novembre 2025"
               />
             </RevealOnScroll>
             <RevealOnScroll delay={0.08}>
               <BeforeAfterSlider
-                before={{ src: "/images/avant-vitrine.jpg", alt: "Vitrine cassée avant intervention" }}
-                after={{ src: "/images/apres-vitrine.jpg", alt: "Vitrine sécurit 8 mm posée" }}
+                before={{
+                  src: "/images/avant-vitrine.jpg",
+                  alt: "Vitrine cassée avant intervention",
+                }}
+                after={{
+                  src: "/images/apres-vitrine.jpg",
+                  alt: "Vitrine sécurit 8 mm posée",
+                }}
                 caption="Vitrine après effraction — Oberkorn, décembre 2024"
               />
             </RevealOnScroll>
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-10 text-center">
             <Link
               href="/realisations"
-              className="inline-flex items-center gap-2 link-underline font-body font-medium text-primary-700"
+              className="group/link inline-flex items-center gap-2 link-underline font-body font-medium text-primary-700"
             >
               Voir toutes les réalisations
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -280,14 +353,21 @@ export default function Home() {
       {/* ─── Témoignages ─── */}
       <section className="bg-secondary-100 border-y border-hairline px-6 lg:px-12 py-24 lg:py-32">
         <div className="container-klein">
-          <RevealOnScroll>
-            <h2 className="font-heading text-h2 font-semibold text-primary-700 tracking-tight mb-12 max-w-3xl">
-              Trois chantiers, trois signatures.
+          <EditorialSectionHeader
+            number="05"
+            label="Signatures"
+            description="Trois chantiers, trois signatures. Pas d'avis Google laissé par un cousin — des clients qu'on peut recroiser dans le sud."
+          />
+
+          <RevealOnScroll delay={0.08}>
+            <h2 className="font-heading text-h1 font-semibold text-primary-700 tracking-tight max-w-3xl mb-12">
+              Ce qu&apos;on entend en repartant.
             </h2>
           </RevealOnScroll>
+
           <RevealStagger
             className="grid grid-cols-1 md:grid-cols-3 gap-6"
-            staggerChildren={0.1}
+            staggerChildren={0.12}
           >
             {[
               {
@@ -308,10 +388,14 @@ export default function Home() {
                 detail:
                   "Double vitrage de la chambre bué depuis 2 ans. Diagnostic sur place, devis clair, remplacement en 48 h. L&apos;assurance a remboursé sans discuter.",
               },
-            ].map((t) => (
+            ].map((t, i) => (
               <RevealItem key={t.name}>
-                <Card className="h-full">
+                <Card className="group/t h-full transition-all duration-320 ease-out-soft hover:-translate-y-1 hover:shadow-md hover:border-primary-600/30">
                   <CardHeader>
+                    {/* Numéro éditorial discret sur le témoignage */}
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-primary-600/50 mb-2">
+                      T—{String(i + 1).padStart(2, "0")}
+                    </span>
                     <CardTitle>{t.name}</CardTitle>
                     <p className="text-caption text-muted-foreground font-body">
                       {t.commune} · 2025
@@ -330,59 +414,134 @@ export default function Home() {
       </section>
 
       {/* ─── FAQ ─── */}
-      <FAQ
-        title="Trois questions fréquentes"
-        items={[
-          {
-            question: "Combien de temps pour une intervention ?",
-            answer:
-              "Sous 24 à 48 h sur Differdange, Oberkorn, Pétange, Rodange. Pour une vitrine cassée, sécurisation dans l'heure, pose définitive dans la semaine.",
-          },
-          {
-            question: "Mon assurance habitation couvre-t-elle le remplacement ?",
-            answer:
-              "Dans la majorité des cas oui (bris de glace, tempête, effraction). On vous transmet un devis détaillé et conforme le jour même pour la déclaration à votre assureur.",
-          },
-          {
-            question: "Quelle est la différence entre feuilleté et sécurit ?",
-            answer:
-              "Le feuilleté 44.2 tient en place en cas de choc (garde-corps, fenêtre basse). Le sécurit (verre trempé) explose en petits morceaux non tranchants (douche, porte, cloison). On vous oriente selon l'usage et la norme ITM-CRF si besoin.",
-          },
-        ]}
-      />
+      <section className="bg-secondary-300 px-6 lg:px-12 py-24 lg:py-32">
+        <div className="container-klein">
+          <EditorialSectionHeader
+            number="06"
+            label="Questions fréquentes"
+          />
+
+          <FAQ
+            title="Trois questions qu'on nous pose chaque semaine."
+            items={[
+              {
+                question: "Combien de temps pour une intervention ?",
+                answer:
+                  "Sous 24 à 48 h sur Differdange, Oberkorn, Pétange, Rodange. Pour une vitrine cassée, sécurisation dans l'heure, pose définitive dans la semaine.",
+              },
+              {
+                question: "Mon assurance habitation couvre-t-elle le remplacement ?",
+                answer:
+                  "Dans la majorité des cas oui (bris de glace, tempête, effraction). On vous transmet un devis détaillé et conforme le jour même pour la déclaration à votre assureur.",
+              },
+              {
+                question: "Quelle est la différence entre feuilleté et sécurit ?",
+                answer:
+                  "Le feuilleté 44.2 tient en place en cas de choc (garde-corps, fenêtre basse). Le sécurit (verre trempé) explose en petits morceaux non tranchants (douche, porte, cloison). On vous oriente selon l'usage et la norme ITM-CRF si besoin.",
+              },
+            ]}
+          />
+        </div>
+      </section>
 
       {/* ─── CTA final ─── */}
-      <section className="bg-primary-600 text-secondary-100 px-6 lg:px-12 py-20 lg:py-24">
-        <div className="container-klein flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-          <div className="max-w-2xl">
-            <p className="font-body text-overline uppercase tracking-wider text-accent-300 mb-3">
-              Un projet, une urgence ?
-            </p>
-            <h2 className="font-heading text-h2 font-semibold text-secondary-100 tracking-tight">
-              On décroche, on mesure, on coupe.
-            </h2>
-            <p className="mt-4 font-body text-body-lg text-secondary-200/90">
-              Atelier au 36 rue de l&apos;Alzette, Differdange. Lun-ven 7h30-18h, samedi sur demande. Décennale sur la pose, RC pro Luxembourg.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="tel:+35227152535"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-secondary-100 text-primary-700 font-body font-medium hover:bg-secondary-200 transition-colors"
-            >
-              <Phone className="h-4 w-4" />
-              {BUSINESS.phone}
-            </a>
-            <Link
-              href="/devis"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-secondary-200/40 text-secondary-100 font-body font-medium hover:bg-primary-700 transition-colors"
-            >
-              Devis détaillé
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+      <section className="relative overflow-hidden bg-primary-600 text-secondary-100 px-6 lg:px-12 py-20 lg:py-28">
+        {/* Filigrane "K" miroir, équilibre visuel avec le hero */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-[4vw] -bottom-[10vw] select-none"
+        >
+          <span className="font-heading text-[40rem] leading-none text-secondary-100/[0.025] tracking-tighter">
+            K
+          </span>
+        </div>
+
+        <div className="container-klein relative">
+          {/* Numéro éditorial + label */}
+          <RevealOnScroll>
+            <div className="mb-8 flex items-center gap-4 sm:gap-6">
+              <span className="font-mono text-caption text-accent-300 tabular-nums">
+                — N°07
+              </span>
+              <span className="block h-px w-8 sm:w-16 bg-secondary-200/40" />
+              <span className="font-body text-overline uppercase tracking-wider text-secondary-200/80 whitespace-nowrap">
+                Dernier acte
+              </span>
+            </div>
+          </RevealOnScroll>
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+            <div className="max-w-2xl">
+              <RevealOnScroll delay={0.08}>
+                <h2 className="font-heading text-h2 font-semibold text-secondary-100 tracking-tight">
+                  On décroche, on mesure, on coupe.
+                </h2>
+              </RevealOnScroll>
+              <RevealOnScroll delay={0.16}>
+                <p className="mt-5 font-body text-body-lg text-secondary-200/90">
+                  Atelier au 36 rue de l&apos;Alzette, Differdange. Lun-ven
+                  7h30-18h, samedi sur demande. Décennale sur la pose, RC pro
+                  Luxembourg.
+                </p>
+              </RevealOnScroll>
+              <RevealOnScroll delay={0.24}>
+                <p className="mt-6 font-heading italic text-secondary-200/70 text-body">
+                  — Klein &amp; fils, Differdange
+                </p>
+              </RevealOnScroll>
+            </div>
+            <RevealOnScroll delay={0.16}>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="tel:+35227152535"
+                  className="group/cta inline-flex items-center gap-2 px-6 py-3 rounded-md bg-secondary-100 text-primary-700 font-body font-medium hover:bg-secondary-200 transition-all duration-200 ease-out-soft hover:-translate-y-0.5"
+                >
+                  <Phone className="h-4 w-4 transition-transform duration-200 group-hover/cta:rotate-12" />
+                  {BUSINESS.phone}
+                </a>
+                <Link
+                  href="/devis"
+                  className="group/dev inline-flex items-center gap-2 px-6 py-3 rounded-md border border-secondary-200/40 text-secondary-100 font-body font-medium hover:bg-primary-700 hover:border-secondary-200/60 transition-all duration-200 ease-out-soft hover:-translate-y-0.5"
+                >
+                  Devis détaillé
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/dev:translate-x-1" />
+                </Link>
+              </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
     </>
+  );
+}
+
+/**
+ * ProofCard — Variante locale pour la home (utilise AnimatedNumber).
+ * Style identique au composant UI mais exporté ici pour éviter un import
+ * cyclique dans une Server Component.
+ */
+function ProofCard({
+  figure,
+  label,
+  hint,
+}: {
+  figure: React.ReactNode;
+  label: string;
+  hint?: string;
+}) {
+  return (
+    <div className="group/p border-emphasis-v rounded-md bg-secondary-100 p-4 sm:p-6 transition-all duration-320 ease-out-soft hover:shadow-md hover:-translate-y-0.5 hover:bg-secondary-50">
+      <div className="font-heading text-primary-600 text-[1.625rem] sm:text-[clamp(2.25rem,2.5vw+0.5rem,3rem)] font-semibold leading-none tracking-tight tabular-nums break-words">
+        {figure}
+      </div>
+      <div className="mt-3 font-body text-overline uppercase tracking-wider text-primary-600">
+        {label}
+      </div>
+      {hint && (
+        <div className="mt-2 font-body text-caption text-neutral-600">
+          {hint}
+        </div>
+      )}
+    </div>
   );
 }
